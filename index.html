@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صالون كينج | حلاقة رجالي</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#0e1420;color:#e8edf5;direction:rtl}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:50;background:rgba(14,20,32,.95);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #22304a}
+.logo{font-size:22px;font-weight:800;color:#5ec2d7}
+.wa-top{background:#25D366;color:#08210f;font-weight:700;padding:9px 18px;border-radius:25px;font-size:14px}
+.hero{padding:80px 20px 60px;text-align:center;background:linear-gradient(160deg,#0e1420 30%,#13243d)}
+.hero h1{font-size:40px;color:#5ec2d7;margin-bottom:12px}
+.hero p{font-size:17px;color:#a8b6cc;max-width:480px;margin:0 auto 24px}
+.btn{display:inline-block;background:#5ec2d7;color:#0e1420;font-weight:800;padding:13px 34px;border-radius:30px;font-size:16px;border:none;cursor:pointer;font-family:inherit}
+section{padding:50px 20px;max-width:960px;margin:0 auto}
+h2.sec{font-size:26px;color:#5ec2d7;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:#7e8da6;margin-bottom:28px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.svc{background:#16203a;border:1px solid #22304a;border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.svc h3{font-size:16px;margin-bottom:4px}
+.svc p{font-size:13px;color:#7e8da6}
+.price{color:#5ec2d7;font-weight:800;white-space:nowrap}
+.add{background:#5ec2d7;color:#0e1420;border:none;border-radius:50%;width:32px;height:32px;font-size:19px;font-weight:800;cursor:pointer;flex-shrink:0}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.member{background:#16203a;border:1px solid #22304a;border-radius:14px;padding:22px;text-align:center}
+.avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#5ec2d7,#2a6f80);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#0e1420}
+.member h3{font-size:16px}.member p{color:#7e8da6;font-size:13px;margin-top:4px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#16203a;border:1px solid #22304a;border-radius:14px;padding:20px;text-align:center}
+.card h3{color:#5ec2d7;margin-bottom:8px;font-size:16px}.card p{color:#c2cddd;font-size:15px;line-height:1.8}
+footer{text-align:center;padding:28px 20px;color:#5a6a84;font-size:13px;border-top:1px solid #22304a}
+.cart{position:fixed;bottom:16px;left:16px;right:16px;z-index:60;background:#25D366;color:#08210f;border-radius:14px;padding:14px 20px;display:none;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.cart.show{display:flex}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">صالون كينج</div>
+  <a class="wa-top" href="https://wa.me/201223352462?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2">احجز واتساب</a>
+</header>
+<div class="hero">
+  <h1>شكلك يستاهل الأفضل</h1>
+  <p>حلاقة رجالي على أعلى مستوى: قصات حديثة، دقن مظبوطة، وعناية كاملة. احجز دورك من غير ما تقف في طابور.</p>
+  <a class="btn" href="#svc">الخدمات والأسعار</a>
+</div>
+<section id="svc">
+  <h2 class="sec">خدماتنا</h2>
+  <p class="sub">اختار الخدمات اللي عايزها وابعت حجزك واتساب</p>
+  <div class="grid" id="grid"></div>
+</section>
+<section>
+  <h2 class="sec">فريقنا</h2>
+  <p class="sub"></p>
+  <div class="team">
+    <div class="member"><div class="avatar">م</div><h3>أستاذ محمود</h3><p>قصات كلاسيك ومودرن — خبرة ١٥ سنة</p></div>
+    <div class="member"><div class="avatar">ك</div><h3>أستاذ كريم</h3><p>دقن وتدريج — خبرة ٨ سنين</p></div>
+    <div class="member"><div class="avatar">س</div><h3>أستاذ سامح</h3><p>أطفال وعناية بالبشرة — خبرة ٦ سنين</p></div>
+  </div>
+</section>
+<section>
+  <h2 class="sec">مواعيدنا ومكاننا</h2>
+  <p class="sub"></p>
+  <div class="info">
+    <div class="card"><h3>المواعيد</h3><p>يوميًا ١٠ ص لـ ١١ م<br>الجمعة ٢ م لـ ١١ م</p></div>
+    <div class="card"><h3>العنوان</h3><p>٨ شارع طه حسين<br>المنيا</p></div>
+    <div class="card"><h3>للحجز</h3><p>واتساب أو تليفون<br>01223352462</p></div>
+  </div>
+</section>
+<footer>صالون كينج © ٢٠٢٦ — موقع تجريبي، الاسم والألوان والخدمات بيتغيروا حسب طلب العميل</footer>
+<div class="cart" id="cart"><span id="cartTxt"></span><a id="cartGo" href="#" style="color:#08210f;text-decoration:underline">ابعت الحجز واتساب</a></div>
+<script>
+const SVC=[["حلاقة شعر","قصة كاملة على ذوقك",60],["تظبيط دقن","موس + تحديد",35],["شعر + دقن","الباكدج الكاملة",80],["حلاقة أطفال","لحد ١٢ سنة",40],["صبغة شعر","لون طبيعي",120],["تنظيف بشرة","ماسك وتقشير",90]];
+const grid=document.getElementById('grid'),cart={};
+SVC.forEach(([n,d,p])=>{const el=document.createElement('div');el.className='svc';el.innerHTML='<div><h3>'+n+'</h3><p>'+d+'</p></div><div style="display:flex;align-items:center;gap:8px"><span class="price">'+p+' ج</span><button class="add">+</button></div>';el.querySelector('.add').onclick=()=>{cart[n]=cart[n]||{p:p,c:0};cart[n].c++;upd()};grid.appendChild(el)});
+function upd(){const ks=Object.keys(cart);const bar=document.getElementById('cart');if(!ks.length){bar.classList.remove('show');return}
+let total=0,parts=[];ks.forEach(k=>{total+=cart[k].p*cart[k].c;parts.push(cart[k].c+'x '+k)});
+document.getElementById('cartTxt').textContent=ks.length+' خدمة — '+total+' ج';
+document.getElementById('cartGo').href='https://wa.me/201223352462?text='+encodeURIComponent('السلام عليكم، عايز أحجز:\n'+parts.join('\n')+'\nالإجمالي: '+total+' ج');
+bar.classList.add('show')}
+</script>
+</body>
+</html>
