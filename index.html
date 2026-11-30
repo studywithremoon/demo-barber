@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://studywithremoon.goatcounter.com; connect-src 'self' https://wspcdmreegxsmnjpjjbs.supabase.co https://studywithremoon.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>صالون كينج | حلاقة رجالي</title>
@@ -147,6 +147,8 @@ body.has-cart .fab{bottom:88px}
 <script>
 // server menu + orders: prices live on the server, the page never sets them
 const API='https://wspcdmreegxsmnjpjjbs.supabase.co/rest/v1',KEY='sb_publishable_e9ffyUrouvY9OHZZUNjhZw_X_ppZbTa';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let OID=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random());
 let WA='201223352462';
 const H={apikey:KEY,Authorization:'Bearer '+KEY};
 fetch(API+'/settings?site=eq.barber&select=key,value',{headers:H}).then(r=>r.json()).then(rs=>{rs.forEach(x=>{if(x.key=='wa'&&x.value)WA=x.value})}).catch(()=>{});
@@ -160,7 +162,7 @@ const items=Object.keys(cart).map(k=>({name:k,qty:cart[k].c}));
 const when=(selDay||selTime)?'\nاليوم: '+(selDay||'-')+' — الميعاد: '+(selTime||'-'):'';
 const plain='السلام عليكم، عايز أحجز:'+(items.length?'\n'+items.map(i=>i.qty+'x '+i.name).join('\n'):'')+when;
 if(!items.length){location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(plain);return}
-fetch(API+'/rpc/place_order',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_site:'barber',p_items:items,p_meta:{}})})
+fetch(API+'/rpc/place_order',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_site:'barber',p_items:items,p_meta:{idem:OID}})})
 .then(r=>r.json()).then(d=>{
 if(d&&d.ok){location.href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عايز أحجز:\n'+d.lines.map(l=>l.qty+'x '+l.name+' ('+l.sum+' ج)').join('\n')+'\nالإجمالي: '+d.total+' ج'+when+'\nرقم الحجز: '+d.id)}
 else{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(plain+'\n(الأسعار تتأكد من الصالون)')}
@@ -168,7 +170,7 @@ else{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(plain+'\n(ا�
 }
 const SVC=[["حلاقة شعر","قصة كاملة على ذوقك",60],["تظبيط دقن","موس + تحديد",35],["شعر + دقن","الباكدج الكاملة",80],["حلاقة أطفال","لحد ١٢ سنة",40],["صبغة شعر","لون طبيعي",120],["تنظيف بشرة","ماسك وتقشير",90]];
 const grid=document.getElementById('grid'),cart={};
-function renderSvc(){grid.innerHTML='';SVC.forEach(([n,d,p])=>{const el=document.createElement('div');el.className='svc';el.innerHTML='<div><h3>'+n+'</h3><p>'+d+'</p></div><div style="display:flex;align-items:center;gap:8px"><span class="price">'+p+' ج</span><button class="add" aria-label="أضف '+n+'">+</button></div>';el.querySelector('.add').onclick=()=>{cart[n]=cart[n]||{p:p,c:0};cart[n].c++;upd()};grid.appendChild(el)})}
+function renderSvc(){grid.innerHTML='';SVC.forEach(([n,d,p])=>{const el=document.createElement('div');el.className='svc';el.innerHTML='<div><h3>'+esc(n)+'</h3><p>'+esc(d)+'</p></div><div style="display:flex;align-items:center;gap:8px"><span class="price">'+esc(p)+' ج</span><button class="add" aria-label="أضف '+esc(n)+'">+</button></div>';el.querySelector('.add').onclick=()=>{cart[n]=cart[n]||{p:p,c:0};cart[n].c++;upd()};grid.appendChild(el)})}
 renderSvc();
 // day & time chips
 const DAYS=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
@@ -186,7 +188,7 @@ document.getElementById('cartTxt').textContent=txt;
 let msg='السلام عليكم، عايز أحجز:';
 if(parts.length)msg+='\n'+parts.join('\n')+'\nالإجمالي: '+total+' ج';
 if(selDay||selTime)msg+='\nاليوم: '+(selDay||'-')+' — الميعاد: '+(selTime||'-');
-const goBtn=document.getElementById('cartGo');goBtn.href='#';goBtn.onclick=function(e){e.preventDefault();placeOrder()};
+const goBtn=document.getElementById('cartGo');goBtn.href='#';OID=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random());goBtn.onclick=function(e){e.preventDefault();if(goBtn.dataset.busy)return;goBtn.dataset.busy='1';goBtn.style.opacity='.6';goBtn.textContent='جاري الإرسال…';placeOrder()};
 bar.classList.add('show');document.body.classList.add('has-cart')}
 // open-now: 10:00-23:00 daily; Friday 14:00-23:00
 (function(){const d=new Date(),h=d.getHours(),day=d.getDay();
